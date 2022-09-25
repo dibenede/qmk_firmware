@@ -100,6 +100,23 @@ void keyboard_post_init_user(void) {
     rgb_matrix_mode_noeeprom(RGB_MATRIX_SOLID_COLOR);
 }
 
+layer_state_t layer_state_set_user(layer_state_t state) {
+    switch (get_highest_layer(state)) {
+        case _QWERTY:
+            rgb_matrix_sethsv_noeeprom(HSV_MAGENTA);
+            break;
+
+        case _ADJUST:
+            rgb_matrix_sethsv_noeeprom(HSV_SPRINGGREEN);
+            break;
+
+        default:
+            break;
+    }
+
+    return state;
+}
+
 uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
         case HOME_D:
