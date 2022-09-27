@@ -39,7 +39,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //├────────┼────────┼────────┼────────┼────────┼────────┤                          ├────────┼────────┼────────┼────────┼────────┼────────┤
      KC_CAPS, KC_A,    HOME_S,   HOME_D,  HOME_F, HOME_G,                             HOME_H,  HOME_J,  HOME_K,  HOME_L,  KC_SCLN, KC_QUOT,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐        ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     OSM(MOD_LSFT), KC_Z, KC_X,  KC_C,   KC_V,    KC_B,    KC_ESC,           KC_RCTL, KC_N,    KC_M,   KC_COMM, KC_DOT,  KC_SLSH,  TG(_ADJUST),
+     OSM(MOD_LSFT), KC_Z, KC_X,  KC_C,   KC_V,    KC_B,    KC_ESC,           TG(_ADJUST), KC_N, KC_M,   KC_COMM, KC_DOT,  KC_SLSH,  OSM(MOD_LSFT),
   //└────────┴────────┴────────┴───┬────┴───┬────┴───┬────┴───┬────┘        └───┬────┴───┬────┴───┬────┴───┬────┴────────┴────────┴────────┘
                                  LOWER_CTL_SFT, LOWER, SFTSPC,                   KC_SFTENT,  RAISE, LOWER_CMD_SFT
                                 // └────────┴────────┴────────┘                 └────────┴────────┴────────┘
@@ -50,11 +50,11 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //┌────────┬────────┬────────┬────────┬────────┬────────┐                          ┌────────┬────────┬────────┬────────┬────────┬────────┐
      KC_ESC,  KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,                              KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F12,
   //├────────┼────────┼────────┼────────┼────────┼────────┤                          ├────────┼────────┼────────┼────────┼────────┼────────┤
-     KC_TAB,  XXXXXXX, KC_UP,   XXXXXXX, KC_PGUP, KC_HOME,                            KC_SCLN, KC_PLUS, KC_UNDS, XXXXXXX, KC_F11,  DT_PRNT,
+     KC_TAB,  XXXXXXX, KC_UP,   XXXXXXX, KC_PGUP, KC_HOME,                            KC_SCLN, KC_PLUS, KC_UNDS, XXXXXXX, KC_F11,  XXXXXXX,
   //├────────┼────────┼────────┼────────┼────────┼────────┤                          ├────────┼────────┼────────┼────────┼────────┼────────┤
-     KC_LCTL, KC_LEFT, KC_DOWN, KC_RGHT, KC_PGDN, KC_END,                             KC_QUOT, KC_EQL,  KC_MINS, XXXXXXX, XXXXXXX, DT_UP,
+     KC_LCTL, KC_LEFT, KC_DOWN, KC_RGHT, KC_PGDN, KC_END,                             KC_QUOT, KC_EQL,  KC_MINS, XXXXXXX, XXXXXXX, XXXXXXX,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐        ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     KC_LSFT, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, _______,          KC_DEL,  XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, DT_DOWN,
+     KC_LSFT, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, _______,          KC_DEL,  XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
   //└────────┴────────┴────────┴───┬────┴───┬────┴───┬────┴───┬────┘        └───┬────┴───┬────┴───┬────┴───┬────┴────────┴────────┴────────┘
                                     _______, _______, _______,                   KC_BSPC, _______, _______
                                 // └────────┴────────┴────────┘                 └────────┴────────┴────────┘
@@ -82,7 +82,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //├────────┼────────┼────────┼────────┼────────┼────────┤                          ├────────┼────────┼────────┼────────┼────────┼────────┤
      KC_CAPS, KC_A,    KC_S,    KC_D,    KC_F,     KC_G,                             HOME_H,  HOME_J,  HOME_K,  HOME_L,  KC_SCLN, KC_QUOT,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐        ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     OSM(MOD_LSFT), KC_Z, KC_X,  KC_C,   KC_V,    KC_B,    KC_LCTL,           KC_RCTL, KC_N,    KC_M,   KC_COMM, KC_DOT,  KC_SLSH, _______,
+     OSM(MOD_LSFT), KC_Z, KC_X,  KC_C,   KC_V,    KC_B,    KC_LCTL,           TG(_ADJUST), KC_N,    KC_M,   KC_COMM, KC_DOT,  KC_SLSH, OSM(MOD_LSFT),
   //└────────┴────────┴────────┴───┬────┴───┬────┴───┬────┴───┬────┘        └───┬────┴───┬────┴───┬────┴───┬────┴────────┴────────┴────────┘
                                  LOWER_CTL_SFT, LOWER, KC_SPC,                   KC_SFTENT,  RAISE, _______
                                 // └────────┴────────┴────────┘                 └────────┴────────┴────────┘
