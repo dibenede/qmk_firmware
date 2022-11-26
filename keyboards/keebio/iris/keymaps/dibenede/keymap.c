@@ -17,8 +17,8 @@
 #define HOME_K RCTL_T(KC_K)
 #define HOME_L KC_L
 
-#define LOWER_CTL_SFT LM(_LOWER, MOD_LCTL | MOD_LSFT)
-#define LOWER_CMD_SFT LM(_LOWER, MOD_LGUI | MOD_LSFT)
+#define RAISE_CTL_SFT LM(_RAISE, MOD_LCTL | MOD_LSFT)
+#define RAISE_CMD_SFT LM(_RAISE, MOD_LGUI | MOD_LSFT)
 
 #define SFTSPC MT(MOD_LSFT, KC_SPC)
 
@@ -39,14 +39,28 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //├────────┼────────┼────────┼────────┼────────┼────────┤                          ├────────┼────────┼────────┼────────┼────────┼────────┤
      KC_CAPS, KC_A,    HOME_S,   HOME_D,  HOME_F, HOME_G,                             HOME_H,  HOME_J,  HOME_K,  HOME_L,  KC_SCLN, KC_QUOT,
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐        ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     OSM(MOD_LSFT), KC_Z, KC_X,  KC_C,   KC_V,    KC_B,    KC_ESC,           TG(_ADJUST), KC_N, KC_M,   KC_COMM, KC_DOT,  KC_SLSH,  OSM(MOD_LSFT),
+     OSM(MOD_LSFT), KC_Z, KC_X,  KC_C,   KC_V,    KC_B,    KC_ESC,           TG(_LOWER), KC_N, KC_M,   KC_COMM, KC_DOT,  KC_SLSH,  OSM(MOD_LSFT),
   //└────────┴────────┴────────┴───┬────┴───┬────┴───┬────┴───┬────┘        └───┬────┴───┬────┴───┬────┴───┬────┴────────┴────────┴────────┘
-                                 LOWER_CTL_SFT, LOWER, SFTSPC,                   KC_SFTENT,  RAISE, LOWER_CMD_SFT
+                                 RAISE_CTL_SFT, RAISE, SFTSPC,                   KC_SFTENT,  ADJUST, RAISE_CMD_SFT
                                 // └────────┴────────┴────────┘                 └────────┴────────┴────────┘
   ),
 
   [_LOWER] = LAYOUT(
+     //┌────────┬────────┬────────┬────────┬────────┬────────┐                          ┌────────┬────────┬────────┬────────┬────────┬────────┐
+     KC_ESC,  KC_1,    KC_2,    KC_3,    KC_4,    KC_5,                               KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_BSPC,
+  //├────────┼────────┼────────┼────────┼────────┼────────┤                          ├────────┼────────┼────────┼────────┼────────┼────────┤
+     KC_TAB,  KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,                               KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_BSLS,
+  //├────────┼────────┼────────┼────────┼────────┼────────┤                          ├────────┼────────┼────────┼────────┼────────┼────────┤
+     KC_CAPS, KC_A,    KC_S,    KC_D,    KC_F,     KC_G,                             HOME_H,  HOME_J,  HOME_K,  HOME_L,  KC_SCLN, KC_QUOT,
+  //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐        ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
+     OSM(MOD_LSFT), KC_Z, KC_X,  KC_C,   KC_V,    KC_B,    KC_LCTL,          TG(_LOWER), KC_N,  KC_M,   KC_COMM, KC_DOT,  KC_SLSH, OSM(MOD_LSFT),
+  //└────────┴────────┴────────┴───┬────┴───┬────┴───┬────┴───┬────┘        └───┬────┴───┬────┴───┬────┴───┬────┴────────┴────────┴────────┘
+                                 RAISE_CTL_SFT, RAISE, KC_SPC,                   KC_SFTENT, ADJUST, _______
+                                // └────────┴────────┴────────┘                 └────────┴────────┴────────┘
 
+  ),
+
+  [_RAISE] = LAYOUT(
   //┌────────┬────────┬────────┬────────┬────────┬────────┐                          ┌────────┬────────┬────────┬────────┬────────┬────────┐
      KC_ESC,  KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,                              KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F12,
   //├────────┼────────┼────────┼────────┼────────┼────────┤                          ├────────┼────────┼────────┼────────┼────────┼────────┤
@@ -58,9 +72,9 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //└────────┴────────┴────────┴───┬────┴───┬────┴───┬────┴───┬────┘        └───┬────┴───┬────┴───┬────┴───┬────┴────────┴────────┴────────┘
                                     _______, _______, _______,                   KC_BSPC, _______, _______
                                 // └────────┴────────┴────────┘                 └────────┴────────┴────────┘
-  ),
+),
 
-  [_RAISE] = LAYOUT(
+  [_ADJUST] = LAYOUT(
   //┌────────┬────────┬────────┬────────┬────────┬────────┐                          ┌────────┬────────┬────────┬────────┬────────┬────────┐
      KC_ESC,  XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,                            XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX, XXXXXXX,
   //├────────┼────────┼────────┼────────┼────────┼────────┤                          ├────────┼────────┼────────┼────────┼────────┼────────┤
@@ -71,20 +85,6 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
      _______, XXXXXXX, XXXXXXX, KC_LBRC, KC_RBRC, XXXXXXX, XXXXXXX,           KC_DEL, XXXXXXX, KC_DOT,  KC_SLSH, XXXXXXX, XXXXXXX, XXXXXXX,
   //└────────┴────────┴────────┴───┬────┴───┬────┴───┬────┴───┬────┘        └───┬────┴───┬────┴───┬────┴───┬────┴────────┴────────┴────────┘
                                     _______, _______, _______,                   _______, _______, _______
-                                // └────────┴────────┴────────┘                 └────────┴────────┴────────┘
-),
-
-  [_ADJUST] = LAYOUT(
-     //┌────────┬────────┬────────┬────────┬────────┬────────┐                          ┌────────┬────────┬────────┬────────┬────────┬────────┐
-     KC_ESC,  KC_1,    KC_2,    KC_3,    KC_4,    KC_5,                               KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_BSPC,
-  //├────────┼────────┼────────┼────────┼────────┼────────┤                          ├────────┼────────┼────────┼────────┼────────┼────────┤
-     KC_TAB,  KC_Q,    KC_W,    KC_E,    KC_R,    KC_T,                               KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_BSLS,
-  //├────────┼────────┼────────┼────────┼────────┼────────┤                          ├────────┼────────┼────────┼────────┼────────┼────────┤
-     KC_CAPS, KC_A,    KC_S,    KC_D,    KC_F,     KC_G,                             HOME_H,  HOME_J,  HOME_K,  HOME_L,  KC_SCLN, KC_QUOT,
-  //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐        ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
-     OSM(MOD_LSFT), KC_Z, KC_X,  KC_C,   KC_V,    KC_B,    KC_LCTL,           TG(_ADJUST), KC_N,    KC_M,   KC_COMM, KC_DOT,  KC_SLSH, OSM(MOD_LSFT),
-  //└────────┴────────┴────────┴───┬────┴───┬────┴───┬────┴───┬────┘        └───┬────┴───┬────┴───┬────┴───┬────┴────────┴────────┴────────┘
-                                 LOWER_CTL_SFT, LOWER, KC_SPC,                   KC_SFTENT,  RAISE, _______
                                 // └────────┴────────┴────────┘                 └────────┴────────┴────────┘
   ),
 
@@ -106,7 +106,7 @@ layer_state_t layer_state_set_user(layer_state_t state) {
             rgb_matrix_sethsv_noeeprom(HSV_MAGENTA);
             break;
 
-        case _ADJUST:
+        case _LOWER:
             rgb_matrix_sethsv_noeeprom(HSV_SPRINGGREEN);
             break;
 
@@ -144,20 +144,16 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         case LOWER:
             if (record->event.pressed) {
                 layer_on(_LOWER);
-                update_tri_layer(_LOWER, _RAISE, _ADJUST);
             } else {
                 layer_off(_LOWER);
-                update_tri_layer(_LOWER, _RAISE, _ADJUST);
             }
             return false;
             break;
         case RAISE:
             if (record->event.pressed) {
                 layer_on(_RAISE);
-                update_tri_layer(_LOWER, _RAISE, _ADJUST);
             } else {
                 layer_off(_RAISE);
-                update_tri_layer(_LOWER, _RAISE, _ADJUST);
             }
             return false;
             break;
