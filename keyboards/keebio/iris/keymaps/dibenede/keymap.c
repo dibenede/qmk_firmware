@@ -21,6 +21,7 @@
 #define RAISE_CMD_SFT LM(_RAISE, MOD_LGUI | MOD_LSFT)
 
 #define SFTSPC MT(MOD_LSFT, KC_SPC)
+#define SFTENT MT(MOD_RSFT, KC_ENT)
 
 enum custom_keycodes {
     QWERTY = SAFE_RANGE,
@@ -28,6 +29,8 @@ enum custom_keycodes {
     RAISE,
     ADJUST,
 };
+
+// clang-format off
 
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
@@ -41,7 +44,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐        ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
      OSM(MOD_LSFT), KC_Z, KC_X,  KC_C,   KC_V,    KC_B,    KC_ESC,           TG(_LOWER), KC_N, KC_M,   KC_COMM, KC_DOT,  KC_SLSH,  OSM(MOD_LSFT),
   //└────────┴────────┴────────┴───┬────┴───┬────┴───┬────┴───┬────┘        └───┬────┴───┬────┴───┬────┴───┬────┴────────┴────────┴────────┘
-                                 RAISE_CTL_SFT, RAISE, SFTSPC,                   KC_SFTENT,  ADJUST, RAISE_CMD_SFT
+                                 RAISE_CTL_SFT, RAISE, SFTSPC,                   SFTENT,  ADJUST, RAISE_CMD_SFT
                                 // └────────┴────────┴────────┘                 └────────┴────────┴────────┘
   ),
 
@@ -55,7 +58,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   //├────────┼────────┼────────┼────────┼────────┼────────┼────────┐        ┌────────┼────────┼────────┼────────┼────────┼────────┼────────┤
      OSM(MOD_LSFT), KC_Z, KC_X,  KC_C,   KC_V,    KC_B,    KC_LCTL,          TG(_LOWER), KC_N,  KC_M,   KC_COMM, KC_DOT,  KC_SLSH, OSM(MOD_LSFT),
   //└────────┴────────┴────────┴───┬────┴───┬────┴───┬────┴───┬────┘        └───┬────┴───┬────┴───┬────┴───┬────┴────────┴────────┴────────┘
-                                 RAISE_CTL_SFT, RAISE, KC_SPC,                   KC_SFTENT, ADJUST, _______
+                                 RAISE_CTL_SFT, RAISE, KC_SPC,                   SFTENT, ADJUST, _______
                                 // └────────┴────────┴────────┘                 └────────┴────────┴────────┘
 
   ),
@@ -90,23 +93,30 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 };
 
+// clang-format on
+
 const uint8_t RGBLED_BREATHING_INTERVALS[] PROGMEM = {5, 5, 5, 5};
+#define HSV_FORESTGREEN 120, 76, 55
+#define HSV_DARKPINK 245, 191, 158
 
 void keyboard_post_init_user(void) {
-    debug_enable=true;
-    debug_matrix=true;
+    debug_enable = true;
+    debug_matrix = true;
     rgb_matrix_enable_noeeprom();
-    rgb_matrix_sethsv_noeeprom(HSV_MAGENTA);
+    // rgb_matrix_sethsv_noeeprom(HSV_MAGENTA);
+    rgb_matrix_sethsv_noeeprom(HSV_FORESTGREEN);
     rgb_matrix_mode_noeeprom(RGB_MATRIX_SOLID_COLOR);
 }
 
 layer_state_t layer_state_set_user(layer_state_t state) {
     switch (get_highest_layer(state)) {
         case _QWERTY:
-            rgb_matrix_sethsv_noeeprom(HSV_MAGENTA);
+            // rgb_matrix_sethsv_noeeprom(HSV_MAGENTA);
+            rgb_matrix_sethsv_noeeprom(HSV_FORESTGREEN);
             break;
 
         case _LOWER:
+            //rgb_matrix_sethsv_noeeprom(HSV_DARKPINK);
             rgb_matrix_sethsv_noeeprom(HSV_SPRINGGREEN);
             break;
 
@@ -120,13 +130,13 @@ layer_state_t layer_state_set_user(layer_state_t state) {
 uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
     switch (keycode) {
         case HOME_D:
-        return TAPPING_TERM - 5;
+            return TAPPING_TERM - 5;
         case HOME_K:
             return TAPPING_TERM - 10;
 
         case SFTSPC:
-        case KC_SFTENT:
-            return TAPPING_TERM + 10;
+        case SFTENT:
+            return TAPPING_TERM + 5;
 
         default:
             return TAPPING_TERM;
@@ -168,4 +178,3 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     }
     return true;
 }
-
